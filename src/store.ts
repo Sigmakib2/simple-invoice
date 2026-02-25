@@ -61,7 +61,7 @@ export function getBusinessSettings(): BusinessSettings {
     address: '',
     phone: '',
     email: '',
-    currency: '$',
+    currency: 'TK',
     taxRate: 0,
   });
 }

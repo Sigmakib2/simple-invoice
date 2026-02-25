@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { getInvoices } from '../store';
-import { itemRevenue, itemCost, itemProfit } from '../utils';
+import { itemRevenue, itemCost, itemProfit, formatAmount } from '../utils';
 
 export default function Revenue() {
   const invoices = getInvoices();
@@ -68,28 +68,28 @@ export default function Revenue() {
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Total Revenue</p>
           <p className="font-display font-semibold text-2xl text-emerald-accent mt-1">
-            ${stats.totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(stats.totalRevenue)}
           </p>
           <p className="text-xs text-ink-400 mt-1">From {stats.paidCount} paid invoices</p>
         </div>
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Total Cost</p>
           <p className="font-display font-semibold text-2xl text-ink-600 mt-1">
-            ${stats.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(stats.totalCost)}
           </p>
           <p className="text-xs text-ink-400 mt-1">Sourcing/buying cost</p>
         </div>
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Total Profit</p>
           <p className={`font-display font-semibold text-2xl mt-1 ${stats.totalProfit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}>
-            ${stats.totalProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(stats.totalProfit)}
           </p>
           <p className="text-xs text-ink-400 mt-1">Revenue − cost</p>
         </div>
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Outstanding</p>
           <p className="font-display font-semibold text-2xl text-ink-900 mt-1">
-            ${stats.pendingAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(stats.pendingAmount)}
           </p>
           <p className="text-xs text-ink-400 mt-1">
             {stats.pendingCount} invoice{stats.pendingCount !== 1 ? 's' : ''} pending
@@ -98,10 +98,7 @@ export default function Revenue() {
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Projected Profit</p>
           <p className={`font-display font-semibold text-2xl mt-1 ${(stats.totalProfit + stats.pendingProfit) >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}>
-            $
-            {(stats.totalProfit + stats.pendingProfit).toLocaleString('en-US', {
-              minimumFractionDigits: 2,
-            })}
+            {formatAmount(stats.totalProfit + stats.pendingProfit)}
           </p>
           <p className="text-xs text-ink-400 mt-1">If all pending are paid</p>
         </div>
@@ -135,13 +132,13 @@ export default function Revenue() {
                   </div>
                   <div className="flex gap-6 text-sm">
                     <span className="text-ink-900 font-medium w-20 text-right">
-                      ${data.revenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      {formatAmount(data.revenue)}
                     </span>
                     <span className="text-ink-500 w-16 text-right">
-                      cost ${data.cost.toFixed(2)}
+                      cost {formatAmount(data.cost)}
                     </span>
                     <span className={`w-20 text-right font-medium ${data.profit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}>
-                      ${data.profit.toLocaleString('en-US', { minimumFractionDigits: 2 })} profit
+                      {formatAmount(data.profit)} profit
                     </span>
                   </div>
                 </div>

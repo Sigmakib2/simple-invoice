@@ -17,7 +17,7 @@ import {
   generateOrderNumber,
   duplicateOrder,
 } from '../store';
-import { itemRevenue, itemCost, itemProfit } from '../utils';
+import { itemRevenue, itemCost, itemProfit, formatAmount } from '../utils';
 import { useToast } from '../components/Toast';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { EmptyState } from '../components/EmptyState';
@@ -266,7 +266,7 @@ function OrderForm({
                 <option value="">Add from catalog...</option>
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.name} (${p.unitPrice.toFixed(2)})
+                    {p.name} ({formatAmount(p.unitPrice)})
                   </option>
                 ))}
               </select>
@@ -340,15 +340,15 @@ function OrderForm({
         </div>
         <div className="flex gap-4 mt-2 text-sm">
           <span className="text-ink-500">
-            Total: <strong className="text-ink-900">${total.toFixed(2)}</strong>
+            Total: <strong className="text-ink-900">{formatAmount(total)}</strong>
           </span>
           <span className="text-ink-500">
-            Cost: <strong className="text-ink-600">${cost.toFixed(2)}</strong>
+            Cost: <strong className="text-ink-600">{formatAmount(cost)}</strong>
           </span>
           <span
             className={`text-ink-500 ${profit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}
           >
-            Profit: <strong>${profit.toFixed(2)}</strong>
+            Profit: <strong>{formatAmount(profit)}</strong>
           </span>
         </div>
       </div>
@@ -570,10 +570,7 @@ export default function Orders() {
                         </p>
                       </td>
                       <td className="px-6 py-4 font-medium">
-                        $
-                        {total.toLocaleString('en-US', {
-                          minimumFractionDigits: 2,
-                        })}
+                        {formatAmount(total)}
                       </td>
                       <td className="px-6 py-4">
                         <span
@@ -583,10 +580,7 @@ export default function Orders() {
                               : 'text-red-600'
                           }
                         >
-                          $
-                          {profit.toLocaleString('en-US', {
-                            minimumFractionDigits: 2,
-                          })}
+                          {formatAmount(profit)}
                         </span>
                       </td>
                       <td className="px-6 py-4">

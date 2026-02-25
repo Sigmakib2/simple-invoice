@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Plus, Search, Pencil, Trash2, Package } from 'lucide-react';
 import type { Product, ProductType } from '../types';
 import { getProducts, saveProducts, generateId } from '../store';
+import { formatAmount } from '../utils';
 import { useToast } from '../components/Toast';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { EmptyState } from '../components/EmptyState';
@@ -199,7 +200,7 @@ export default function Products() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-ink-700 mb-1">
-                  Selling Price ($)
+                  Selling Price
                 </label>
                 <input
                   type="number"
@@ -223,7 +224,7 @@ export default function Products() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-ink-700 mb-1">
-                  Cost / Sourcing Cost ($)
+                  Cost / Sourcing Cost
                 </label>
                 <input
                   type="number"
@@ -249,10 +250,10 @@ export default function Products() {
             </div>
             {unitPrice && unitCost && (
               <p className="text-sm text-ink-600">
-                Profit per unit: $
-                {(
+                Profit per unit:{' '}
+                {formatAmount(
                   (parseFloat(unitPrice) || 0) - (parseFloat(unitCost) || 0)
-                ).toFixed(2)}
+                )}
               </p>
             )}
             <div className="flex gap-3">
@@ -374,16 +375,10 @@ export default function Products() {
                         </span>
                       </td>
                       <td className="px-6 py-4 font-medium">
-                        $
-                        {p.unitPrice.toLocaleString('en-US', {
-                          minimumFractionDigits: 2,
-                        })}
+                        {formatAmount(p.unitPrice)}
                       </td>
                       <td className="px-6 py-4 text-ink-600">
-                        $
-                        {p.unitCost.toLocaleString('en-US', {
-                          minimumFractionDigits: 2,
-                        })}
+                        {formatAmount(p.unitCost)}
                       </td>
                       <td className="px-6 py-4">
                         <span
@@ -393,10 +388,7 @@ export default function Products() {
                               : 'text-red-600 font-medium'
                           }
                         >
-                          $
-                          {profit.toLocaleString('en-US', {
-                            minimumFractionDigits: 2,
-                          })}
+                          {formatAmount(profit)}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right">

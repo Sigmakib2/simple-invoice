@@ -17,7 +17,7 @@ import {
   generateInvoiceNumber,
   duplicateInvoice,
 } from '../store';
-import { itemRevenue, itemProfit } from '../utils';
+import { itemRevenue, itemProfit, formatAmount } from '../utils';
 import { printInvoice } from '../utils/printInvoice';
 import { useToast } from '../components/Toast';
 import { ConfirmModal } from '../components/ConfirmModal';
@@ -308,15 +308,12 @@ export default function Invoices() {
                     <div className="flex items-center gap-4">
                       <div className="text-right">
                         <p className="font-medium">
-                          $
-                          {total.toLocaleString('en-US', {
-                            minimumFractionDigits: 2,
-                          })}
+                          {formatAmount(total)}
                         </p>
                         <p
                           className={`text-xs ${profit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}
                         >
-                          Profit: ${profit.toFixed(2)}
+                          Profit: {formatAmount(profit)}
                         </p>
                       </div>
                       <button
@@ -461,10 +458,7 @@ export default function Invoices() {
                         </p>
                       </td>
                       <td className="px-6 py-4 font-medium">
-                        $
-                        {total.toLocaleString('en-US', {
-                          minimumFractionDigits: 2,
-                        })}
+                        {formatAmount(total)}
                       </td>
                       <td className="px-6 py-4">
                         <span
@@ -474,10 +468,7 @@ export default function Invoices() {
                               : 'text-red-600 font-medium'
                           }
                         >
-                          $
-                          {profit.toLocaleString('en-US', {
-                            minimumFractionDigits: 2,
-                          })}
+                          {formatAmount(profit)}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-ink-600">

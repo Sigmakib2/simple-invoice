@@ -41,7 +41,7 @@ export function buildInvoiceHtml(
   const taxRate = business.taxRate ?? 0;
   const taxAmount = subtotal * (taxRate / 100);
   const total = subtotal + taxAmount;
-  const currency = business.currency ?? '$';
+  const currency = business.currency ?? 'TK';
   const logoUrl = getLogoDataUrl(business.logoUrl);
 
   const customerPhone = invoice.customerPhone || linkedOrder?.customerPhone || '';

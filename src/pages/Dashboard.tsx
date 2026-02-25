@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, ShoppingCart, FileText } from 'lucide-react';
 import { getOrders, getInvoices } from '../store';
+import { formatAmount } from '../utils';
 import { BackupReminder } from '../components/BackupReminder';
 import { itemRevenue, itemProfit } from '../utils';
 import { OrderStatusBadge } from '../components/StatusBadge';
@@ -83,7 +84,7 @@ export default function Dashboard() {
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Total Revenue</p>
           <p className="font-display font-semibold text-2xl text-emerald-accent mt-1">
-            ${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(totalRevenue)}
           </p>
           <p className="text-xs text-ink-400 mt-1">From paid invoices</p>
         </div>
@@ -92,16 +93,14 @@ export default function Dashboard() {
           <p
             className={`font-display font-semibold text-2xl mt-1 ${totalProfit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}
           >
-            $
-            {totalProfit.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(totalProfit)}
           </p>
           <p className="text-xs text-ink-400 mt-1">Revenue − sourcing cost</p>
         </div>
         <div className="bg-white rounded-xl border border-ink-200 p-6 shadow-sm">
           <p className="text-sm font-medium text-ink-500">Pending Amount</p>
           <p className="font-display font-semibold text-2xl text-ink-900 mt-1">
-            $
-            {pendingAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {formatAmount(pendingAmount)}
           </p>
           <p className="text-xs text-ink-400 mt-1">Outstanding invoices</p>
         </div>
@@ -156,7 +155,7 @@ export default function Dashboard() {
                         />
                       </div>
                       <span className="text-xs font-medium w-16 text-right">
-                        ${data.revenue.toLocaleString('en-US', { minimumFractionDigits: 0 })}
+                        {formatAmount(data.revenue)}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -261,15 +260,12 @@ export default function Dashboard() {
                       </div>
                       <div className="text-right flex flex-col items-end gap-1">
                         <p className="font-medium text-ink-900">
-                          $
-                          {total.toLocaleString('en-US', {
-                            minimumFractionDigits: 2,
-                          })}
+                          {formatAmount(total)}
                         </p>
                         <p
                           className={`text-xs ${profit >= 0 ? 'text-emerald-accent' : 'text-red-600'}`}
                         >
-                          Profit: ${profit.toFixed(2)}
+                          Profit: {formatAmount(profit)}
                         </p>
                         <InvoiceStatusBadge status={inv.status} />
                       </div>
